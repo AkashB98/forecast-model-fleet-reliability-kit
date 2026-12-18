@@ -1,0 +1,57 @@
+{
+  "kit": "forecast-model-fleet-reliability-kit",
+  "passed": 10,
+  "results": [
+    {
+      "detail": "md5=34d217b48462cf6b9234d97b06cd9bed",
+      "name": "E1 generator determinism (fleet md5 pinned)",
+      "passed": true
+    },
+    {
+      "detail": "cusum=6.648309 p=5.92957e-11",
+      "name": "E2 planted bias creep (M07) detected as bias by CUSUM",
+      "passed": true
+    },
+    {
+      "detail": "z=8.446918 split=32",
+      "name": "E3 planted level shift (M15) detected as break at the planted split",
+      "passed": true
+    },
+    {
+      "detail": "ratio=5.581848 bias_p=0.318677",
+      "name": "E4 negative control (M19 noisy, unbiased): variance only, NOT bias",
+      "passed": true
+    },
+    {
+      "detail": "alerts=4 models=['M07', 'M15', 'M19']",
+      "name": "E5 BH headline: expected-by-chance vs actual alerts",
+      "passed": true
+    },
+    {
+      "detail": "21/21 clean models unalerted",
+      "name": "E6 all 21 clean models healthy (no false alarm)",
+      "passed": true
+    },
+    {
+      "detail": "M15 act-now, M07 degraded, M19 watch",
+      "name": "E7 triage order + tiers pinned (break > bias > variance)",
+      "passed": true
+    },
+    {
+      "detail": "codes=(0, 1, 2) serve_ok=True",
+      "name": "E8 CLI exit codes 0/1/2 + serve round-trip",
+      "passed": true
+    },
+    {
+      "detail": "cusum=2.0 break_z=9.486833",
+      "name": "E9 detectors match hand-computed cases (CUSUM / break / chi2 / BH)",
+      "passed": true
+    },
+    {
+      "detail": "two independent builds identical",
+      "name": "E10 fleet report determinism (byte-identical dumps)",
+      "passed": true
+    }
+  ],
+  "total": 10
+}
